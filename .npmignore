@@ -1,9 +1,13 @@
 /.github/
 /.vscode/
 /coverage/
+/docs/
 /e2e/
+/index.html
 /node_modules/
+/playground/
 /playwright-report/
+/site/
 /src/
 /test/
 /test-results/
@@ -13,6 +17,9 @@ playwright.config.ts
 pnpm-lock.yaml
 pnpm-workspace.yaml
 tsconfig.json
+tsconfig.playground.json
+vite.config.ts
+vite.docs.config.ts
 vitest.config.ts
 
 .gitattributes
