@@ -1,10 +1,10 @@
 # Pixel Art Engine
 
-Compile pixel art from code into sprites, canvases and image files. The engine works in the browser and on the server, with no runtime dependencies.
+Compile pixel art from code into sprites, canvases, and image files. The engine works in the browser and on the server, with no runtime dependencies.
 
-You describe a picture as rows of characters and a palette, a grid of colours, a flat list of palette indexes, or raw RGBA pixels. The engine turns it into a sprite you can layer, flip, scale and outline, then export as a PNG, BMP, canvas, Blob, data URL or `ImageData`.
+You describe a picture as rows of characters and a palette, a grid of colours, a flat list of palette indexes, or raw RGBA pixels. The engine turns it into a sprite you can layer, flip, scale, and outline, then export as a PNG, BMP, canvas, Blob, data URL, or `ImageData`.
 
-Every function is typed and documented with JSDoc, so editors show friendly hints and autocomplete as you build.
+Every function is typed and documented with JSDoc, so your editor can show autocomplete and hints as you build.
 
 ## Installation
 
@@ -18,7 +18,7 @@ The package is an ES module and ships its own TypeScript declarations.
 
 ### From character rows
 
-Each character stands for a colour from the palette, and a full stop is transparent. Rows may only contain A-Z, a-z, 0-9, and full stops; anything else throws a clear error. Palette values can be hexadecimal strings or RGB(A) objects.
+Each character stands for a colour from the palette, and a full stop is transparent. Rows may only contain A-Z, a-z, 0-9, and full stops. Any other character throws a clear error. Palette values can be hexadecimal strings or RGB(A) objects.
 
 ```ts
 import { spriteFromRows, toPng } from "@spellware/pixel-art-engine";
@@ -56,7 +56,7 @@ const flag = spriteFromColourRows([
 
 ### From a flat palette index array
 
-This is the same indexed layout used by paint-by-number grids. The height is inferred when you leave it out.
+This is the same indexed layout used by paint-by-number grids. The height is inferred when you omit it.
 
 ```ts
 import { spriteFromPalette } from "@spellware/pixel-art-engine";
@@ -111,7 +111,7 @@ const layered = pasteSprite(body, eyes, { x: 0, y: 0 });
 
 ### On the server or anywhere
 
-These functions need no browser and no Node built-ins. PNG uses the standard `CompressionStream`, available in Node.js 18 or later and all modern browsers. BMP is synchronous and has no environment requirements.
+These functions do not need a browser or any Node.js built-ins. PNG encoding uses the standard `CompressionStream` API, which is available in Node.js 18 or later and in all modern browsers. BMP encoding is synchronous and has no environment requirements.
 
 ```ts
 import { encodeImage, toBmp, toPng } from "@spellware/pixel-art-engine";
@@ -165,11 +165,11 @@ const blob = await toBlob(sprite, {
 const dataUrl = toDataUrl(sprite, { format: "png", scale: 4 });
 ```
 
-`toBlob` and `toDataUrl` support `"png"`, `"jpeg"` and `"webp"`. JPEG cannot store transparency, so it uses a white backdrop unless you pass a `background`. Passing `scale` enlarges the image with whole-number nearest-neighbour scaling, keeping every pixel crisp.
+`toBlob` and `toDataUrl` support `"png"`, `"jpeg"`, and `"webp"`. JPEG cannot store transparency, so it uses a white backdrop unless you pass a `background`. Passing `scale` enlarges the image by a whole number using nearest-neighbour scaling, so every pixel stays sharp.
 
 ## Previewing in a browser
 
-The `/preview` subpath is for Node.js scripts. It writes a self-contained HTML page with the rendered PNG embedded, and opens it in the default browser.
+The `/preview` subpath is for Node.js scripts. It writes a self-contained HTML page with the rendered PNG embedded and opens it in your default browser.
 
 ```ts
 import { previewSprite } from "@spellware/pixel-art-engine/preview";
@@ -182,7 +182,7 @@ console.log(preview.filePath);
 await preview.cleanup();
 ```
 
-`open` defaults to `true`. Set `open: false` in CI, SSH sessions or headless environments, then open `filePath` yourself. If the browser command cannot start, `previewSprite` throws an error that includes the file path, so you can still open it manually.
+`open` defaults to `true`. Set `open: false` in CI, SSH sessions, or headless environments, and open `filePath` yourself. If the browser command cannot start, `previewSprite` throws an error that includes the file path, so you can still open it manually.
 
 If you only want the HTML document, use `toPreviewHtml`:
 
@@ -196,7 +196,7 @@ const html = await toPreviewHtml(heart, {
 });
 ```
 
-Preview options are `background`, `scale` and `title`. `previewSprite` also accepts `open` and returns `{ cleanup, filePath, height, opened, width }`.
+Preview options are `background`, `scale`, and `title`. `previewSprite` also accepts `open` and returns an object with `cleanup`, `filePath`, `height`, `opened`, and `width`.
 
 ## Colours
 
@@ -219,7 +219,7 @@ mixColours("#000000", "#ffffff", 0.5); // { red: 128, green: 128, blue: 128, alp
 | Function | What it does |
 | --- | --- |
 | `createSprite(width, height)` | Makes a blank, transparent sprite. |
-| `spriteFromRows(rows, palette)` | Builds a sprite from character rows and a palette. Only A-Z, a-z, 0-9 and full stops are allowed; a full stop is transparent. |
+| `spriteFromRows(rows, palette)` | Builds a sprite from character rows and a palette. Only A-Z, a-z, 0-9, and full stops are allowed. A full stop is transparent. |
 | `spriteFromColourRows(rows)` | Builds a sprite from a two-dimensional array of colours. |
 | `spriteFromPalette({ width, height?, cells, palette })` | Builds a sprite from a flat list of palette indexes. Null or undefined cells are transparent. |
 | `spriteFromRgba({ width, height, pixels })` | Copies raw RGBA pixel data into a sprite. |
@@ -231,7 +231,7 @@ mixColours("#000000", "#ffffff", 0.5); // { red: 128, green: 128, blue: 128, alp
 | `pasteSprite(base, top, offset?)` | Lays one sprite on top of another, skipping transparent pixels. |
 | `flipSprite(sprite, direction?)` | Flips horizontally (default) or vertically. |
 | `scaleSprite(sprite, scale?)` | Enlarges by a whole number without blurring. |
-| `outlineSprite(sprite, colour, options?)` | Adds a one pixel outline around filled pixels. |
+| `outlineSprite(sprite, colour, options?)` | Adds a one-pixel outline around filled pixels. |
 
 ### Rendering and encoding
 
@@ -240,16 +240,16 @@ mixColours("#000000", "#ffffff", 0.5); // { red: 128, green: 128, blue: 128, alp
 | `renderSprite(sprite, options?)` | Anywhere | Returns flat RGBA pixels and dimensions. |
 | `compositeOverBackground(image, background)` | Anywhere | Layers an image over a background colour. |
 | `toPng(sprite, options?)` | Anywhere | Encodes a PNG as a `Uint8Array`. |
-| `toBmp(sprite, options?)` | Anywhere | Encodes a 32 bit BMP as a `Uint8Array`. |
-| `encodeImage(sprite, options?)` | Anywhere | Encodes a PNG or BMP and returns the bytes with MIME type, extension and size. |
+| `toBmp(sprite, options?)` | Anywhere | Encodes a 32-bit BMP as a `Uint8Array`. |
+| `encodeImage(sprite, options?)` | Anywhere | Encodes a PNG or BMP and returns the bytes with the MIME type, extension, and dimensions. |
 | `toCanvas(sprite, options?)` | Browser | Draws the sprite onto a new canvas. |
 | `toImageData(sprite, options?)` | Browser | Returns browser `ImageData`. |
-| `toBlob(sprite, options?)` | Browser | Encodes a PNG, JPEG or WebP `Blob`. |
-| `toDataUrl(sprite, options?)` | Browser | Encodes a PNG, JPEG or WebP data URL. |
+| `toBlob(sprite, options?)` | Browser | Encodes a PNG, JPEG, or WebP `Blob`. |
+| `toDataUrl(sprite, options?)` | Browser | Encodes a PNG, JPEG, or WebP data URL. |
 | `toPreviewHtml(sprite, options?)` | `/preview` | Returns a self-contained HTML preview document. |
 | `previewSprite(sprite, options?)` | `/preview` | Writes a temporary preview HTML file and optionally opens it. |
 
-The browser helpers throw a clear error when called outside a browser, or when the browser cannot provide 2D canvas graphics or `ImageData`.
+The browser helpers throw a clear error when called outside a browser or when the browser cannot provide 2D canvas graphics or `ImageData`.
 
 ### Shared types
 
@@ -261,15 +261,15 @@ You need Node.js and [pnpm](https://pnpm.io/).
 
 | Command | What it does |
 | --- | --- |
-| `pnpm preview` | Starts the Vite playground at <http://localhost:8001/>. |
+| `pnpm preview` | Starts the Vite preview server at <http://localhost:8001/>. |
 | `pnpm run docs` | Builds the static docs site into `site/`. |
 | `pnpm test` | Runs every unit test with 100 per cent coverage thresholds. |
 | `pnpm test:e2e` | Runs the Playwright browser rendering tests in Chromium. |
-| `pnpm lint` | Lints `src`, `test`, `e2e`, `playground` and `docs` with no warnings allowed. |
-| `pnpm typecheck` | Type-checks the package, playground and docs without emitting files. |
+| `pnpm lint` | Lints `src`, `test`, `e2e`, `playground`, and `docs` with no warnings allowed. |
+| `pnpm typecheck` | Type-checks the package, playground, and docs without emitting files. |
 | `pnpm build` | Compiles the package into `prod/`. |
 
-The playground in `playground/` shows a live example of every exported method, with code on one side and the real output on the other. Node-only `/preview` helpers are also run through the Vite dev server. The docs build in `docs/` produces the same page as a static site in `site/`, ready to serve from `pixel-engine.spellware.dev`, with the shared SpellWare headers script loaded for metadata and analytics only.
+The playground in `playground/` shows a live example of every exported method, with code on one side and the real output on the other. Node-only `/preview` helpers are also run through the Vite development server. The docs build in `docs/` produces the same page as a static site in `site/`, ready to serve from `pixel-engine.spellware.dev`, with the shared SpellWare headers script loaded for metadata, consent, and analytics without its shared UI.
 
 pnpm 12 reserves `pnpm docs` for its own package-docs command, so the script is run with `pnpm run docs`.
 
@@ -286,4 +286,4 @@ If you find a bug or have an idea, please [open an issue](https://github.com/spe
 
 ## Licence
 
-This software is licensed under the [SpellWare Licence](https://docs.spellware.dev/legal/license/). It is proprietary and source-visible, not open source. Copyright held by SpellWare.
+This software is licensed under the [SpellWare Licence](https://docs.spellware.dev/legal/license/). It is proprietary and source-visible, and it is not open source. Copyright held by SpellWare.
