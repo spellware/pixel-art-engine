@@ -8,6 +8,49 @@ import { exampleGroups } from "./examples/index.js";
 import { createElement } from "./ui.js";
 import type { ExampleGroup, PlaygroundExample } from "./types.js";
 
+const installCode = `# npm
+npm install @spellware/pixel-art-engine
+
+# pnpm
+pnpm add @spellware/pixel-art-engine
+
+# yarn
+yarn add @spellware/pixel-art-engine`;
+
+const quickStartCode = `import {
+  spriteFromRows,
+  toPng,
+} from "@spellware/pixel-art-engine";
+
+const heart = spriteFromRows(
+  [
+    ".aa.aa.",
+    "abaaaaa",
+    "aaaaaaa",
+    ".aaaaa.",
+    "..aaa..",
+    "...a...",
+  ],
+  { a: "#F2B6D3", b: "#FFFFFF" },
+);
+
+const png = await toPng(heart, { scale: 8 });`;
+
+const gettingStartedLinks = [
+  {
+    href:  "https://www.npmjs.com/package/@spellware/pixel-art-engine",
+    label: "View on npm",
+  },
+  {
+    href:  "https://docs.spellware.dev/projects/pixel-art-engine/",
+    label: "Read the documentation",
+  },
+  {
+    href:  "https://github.com/spellware/pixel-art-engine",
+    label: "Source code",
+  },
+];
+
 /**
  * Builds the sidebar navigation with links to every example.
  * @param groups - The example groups to link to.
@@ -163,6 +206,66 @@ const buildHero = (): HTMLElement => {
 };
 
 /**
+ * Builds one panel of code inside the getting started section.
+ * @param label - The small label above the code.
+ * @param code - The source shown in the panel.
+ * @returns The code panel element.
+ */
+const buildGettingStartedPanel = (
+  label: string,
+  code: string,
+): HTMLElement => {
+  const panel = createElement("div", { className: "panel code-panel" });
+  panel.append(
+    createElement("span", { className: "panel-label", text: label }),
+  );
+  const pre = createElement("pre");
+  pre.append(createElement("code", { text: code }));
+  panel.append(pre);
+  return panel;
+};
+
+/**
+ * Builds the getting started section with install and usage instructions.
+ * @returns The getting started section.
+ */
+const buildGettingStarted = (): HTMLElement => {
+  const section = createElement("section", { className: "getting-started" });
+  section.setAttribute("aria-labelledby", "getting-started-heading");
+  const heading = createElement("h2", { text: "Install the package" });
+  heading.id = "getting-started-heading";
+  const intro = createElement("div", { className: "getting-started-intro" });
+  intro.append(
+    createElement("p", { className: "eyebrow", text: "Get started" }),
+    heading,
+    createElement("p", {
+      className: "getting-started-lead",
+      text:      "Add the engine to your project, describe your art in code, "
+        + "and export a crisp image. It works in Node.js 18 or later and "
+        + "modern browsers, with no runtime dependencies.",
+    }),
+  );
+  const grid = createElement("div", { className: "getting-started-grid" });
+  grid.append(
+    buildGettingStartedPanel("Terminal", installCode),
+    buildGettingStartedPanel("Quick start", quickStartCode),
+  );
+  const links = createElement("div", { className: "getting-started-links" });
+  for (const item of gettingStartedLinks) {
+    const link = createElement("a", {
+      className: "getting-started-link",
+      text:      item.label,
+    });
+    link.href = item.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    links.append(link);
+  }
+  section.append(intro, grid, links);
+  return section;
+};
+
+/**
  * Builds a group heading and all of its example cards.
  * @param group - The group to display.
  * @param runs - A list collecting pending example runs.
@@ -210,7 +313,7 @@ const mount = async(): Promise<void> => {
   }
   const runs: Array<Promise<void>> = [];
   const main = createElement("main");
-  main.append(buildHero());
+  main.append(buildHero(), buildGettingStarted());
   for (const group of exampleGroups) {
     main.append(buildGroupSection(group, runs));
   }
