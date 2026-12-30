@@ -1,0 +1,11 @@
+{
+  "extends": "@spellware/typescript-config",
+  "compilerOptions": {
+    "declaration": true,
+    "outDir": "./prod",
+    "rootDir": "./src",
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["test/**/*.ts"]
+}

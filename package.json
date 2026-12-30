@@ -1,0 +1,64 @@
+{
+  "name": "@spellware/pixel-art-engine",
+  "version": "0.0.0",
+  "description": "Compile pixel art from code into sprites, canvases and images, in the browser or on the server.",
+  "type": "module",
+  "main": "prod/index.js",
+  "types": "prod/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./prod/index.d.ts",
+      "default": "./prod/index.js"
+    },
+    "./preview": {
+      "types": "./prod/preview.d.ts",
+      "default": "./prod/preview.js"
+    }
+  },
+  "files": ["prod"],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "prepublishOnly": "pnpm lint && pnpm test && pnpm build",
+    "build": "rm -rf prod && tsc",
+    "lint": "eslint src test e2e --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --coverage",
+    "test:e2e": "playwright test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/spellware/pixel-art-engine.git"
+  },
+  "keywords": [
+    "pixel-art",
+    "sprites",
+    "canvas",
+    "png",
+    "bmp",
+    "typescript"
+  ],
+  "author": "Naomi Carrigan",
+  "license": "SEE LICENSE IN https://docs.spellware.dev/legal/license/",
+  "bugs": {
+    "url": "https://chat.spellware.dev"
+  },
+  "homepage": "https://spellware.dev",
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@spellware/eslint-config": "1.0.0",
+    "@spellware/typescript-config": "1.0.0",
+    "@types/node": "24.10.1",
+    "@vitest/coverage-v8": "4.1.12",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "typescript": "6.0.3",
+    "vitest": "4.1.12"
+  }
+}
