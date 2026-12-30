@@ -53,7 +53,7 @@ const mix = (): HTMLElement => {
 };
 
 const colourExamples: ExampleGroup = {
-  description: "Parse, format and blend hex strings or RGB(A) objects.",
+  description: "Parse, format, and blend hex strings or RGB(A) objects.",
   examples:    [
     {
       code: `import { parseColour } from "@spellware/pixel-art-engine";

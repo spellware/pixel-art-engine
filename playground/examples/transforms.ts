@@ -79,8 +79,9 @@ const outline = (): HTMLElement => {
 };
 
 const transformExamples: ExampleGroup = {
-  description: "Layer, mirror, enlarge and outline sprites without mutation.",
-  examples:    [
+  description: "Layer, mirror, enlarge, and outline sprites without "
+    + "changing the original.",
+  examples: [
     {
       code: `import {
   pasteSprite,
@@ -133,7 +134,7 @@ const shape = spriteFromRows(
   { a: "#D4A5C7" },
 );
 const outlined = outlineSprite(shape, "#2B1B3D");`,
-      description: "Adds a one pixel outline around filled pixels.",
+      description: "Adds a one-pixel outline around filled pixels.",
       id:          "outline-sprite",
       name:        "outlineSprite",
       run:         outline,

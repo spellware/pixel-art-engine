@@ -51,7 +51,7 @@ const imageData = (): HTMLElement => {
 };
 
 const browserExamples: ExampleGroup = {
-  description: "Draw directly into browser surfaces for apps and games.",
+  description: "Draw directly onto browser surfaces for apps and games.",
   examples:    [
     {
       code: `import { toCanvas } from "@spellware/pixel-art-engine";

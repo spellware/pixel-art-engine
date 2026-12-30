@@ -198,8 +198,8 @@ const buildHero = (): HTMLElement => {
     titleRow,
     createElement("p", {
       className: "lead",
-      text:      "Every exported method running live in your browser. "
-        + "Code on the left, real output on the right.",
+      text:      "Every exported method runs live in your browser, with "
+        + "the code on the left and the real output on the right.",
     }),
   );
   return hero;
@@ -241,8 +241,8 @@ const buildGettingStarted = (): HTMLElement => {
     createElement("p", {
       className: "getting-started-lead",
       text:      "Add the engine to your project, describe your art in code, "
-        + "and export a crisp image. It works in Node.js 18 or later and "
-        + "modern browsers, with no runtime dependencies.",
+        + "and export it as an image. It works in Node.js 18 or later and "
+        + "in modern browsers, with no runtime dependencies.",
     }),
   );
   const grid = createElement("div", { className: "getting-started-grid" });
@@ -309,7 +309,7 @@ const buildFooter = (): HTMLElement => {
 const mount = async(): Promise<void> => {
   const root = document.querySelector<HTMLElement>("#app");
   if (root === null) {
-    throw new Error("The playground root element is missing.");
+    throw new Error("The page root element is missing.");
   }
   const runs: Array<Promise<void>> = [];
   const main = createElement("main");

@@ -115,13 +115,13 @@ const createSprite = (width: number, height: number): Sprite => {
 /**
  * Builds a sprite from rows of characters and a palette.
  * Rows may only contain A-Z, a-z, 0-9, and full stops. A full stop is
- * transparent; every other character must be in the palette. Palette colours
+ * transparent. Every other character must be in the palette. Palette colours
  * can be hexadecimal strings or RGB(A) objects.
  * @param rows - The rows of the picture, all the same width.
  * @param palette - The colour for each character.
  * @returns The finished sprite.
- * @throws {Error} When the rows are empty, ragged, use an unknown character,
- * or contain a character outside A-Z, a-z, 0-9, and full stops.
+ * @throws {Error} When the rows are empty or ragged, use an unknown
+ * character, or contain a character outside A-Z, a-z, 0-9, and full stops.
  */
 const spriteFromRows = (
   rows: ReadonlyArray<string>,
@@ -237,7 +237,7 @@ const readPaletteEntry = (
 /**
  * Builds a sprite from a flat list of palette indexes.
  * This is the same indexed layout used for paint-by-number grids.
- * @param options - The grid dimensions, cells and palette.
+ * @param options - The grid dimensions, cells, and palette.
  * @returns The finished sprite.
  * @throws {Error} When the cell count does not fit the dimensions.
  * @throws {RangeError} When a cell uses an invalid palette index.

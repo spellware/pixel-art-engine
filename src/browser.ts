@@ -121,11 +121,12 @@ const createCanvasFrom = (image: RenderedImage): HTMLCanvasElement => {
 /**
  * Renders a sprite onto a new canvas.
  * @param sprite - The sprite to draw.
- * @param options - Render options.
- * @param options.scale - How many image pixels each sprite pixel covers.
+ * @param options - Options for rendering the sprite.
+ * @param options.scale - The number of image pixels each sprite pixel covers.
  * @param options.background - A colour to place behind transparent pixels.
  * @returns A canvas holding the sprite.
- * @throws {Error} When called outside a browser or without 2D canvas support.
+ * @throws {Error} When called outside a browser or when 2D canvas graphics
+ * are unavailable.
  */
 const toCanvas = (
   sprite: Sprite,
@@ -137,8 +138,8 @@ const toCanvas = (
 /**
  * Renders a sprite into ImageData.
  * @param sprite - The sprite to draw.
- * @param options - Render options.
- * @param options.scale - How many image pixels each sprite pixel covers.
+ * @param options - Options for rendering the sprite.
+ * @param options.scale - The number of image pixels each sprite pixel covers.
  * @param options.background - A colour to place behind transparent pixels.
  * @returns The RGBA pixel data in a browser ImageData object.
  * @throws {Error} When called outside a browser.
@@ -153,13 +154,13 @@ const toImageData = (
 /**
  * Encodes a sprite into a browser Blob in the chosen format.
  * @param sprite - The sprite to encode.
- * @param options - Encoding options.
+ * @param options - Options for encoding the sprite.
  * @param options.format - The output format, defaulting to PNG.
- * @param options.scale - How many image pixels each sprite pixel covers.
+ * @param options.scale - The number of image pixels each sprite pixel covers.
  * @param options.quality - The compression quality from 0 to 1.
  * @param options.background - A colour to place behind transparent pixels.
- * @returns A promise of the encoded file.
- * @throws {Error} When called outside a browser or encoding fails.
+ * @returns A promise that resolves to the encoded file.
+ * @throws {Error} When called outside a browser or when encoding fails.
  * @throws {RangeError} When the quality is not a number from 0 to 1.
  */
 const toBlob = async(
@@ -186,13 +187,13 @@ const toBlob = async(
 /**
  * Encodes a sprite into a data URL in the chosen format.
  * @param sprite - The sprite to encode.
- * @param options - Encoding options.
+ * @param options - Options for encoding the sprite.
  * @param options.format - The output format, defaulting to PNG.
- * @param options.scale - How many image pixels each sprite pixel covers.
+ * @param options.scale - The number of image pixels each sprite pixel covers.
  * @param options.quality - The compression quality from 0 to 1.
  * @param options.background - A colour to place behind transparent pixels.
- * @returns A data URL such as data:image/png;base64,....
- * @throws {Error} When called outside a browser or encoding fails.
+ * @returns A data URL, such as data:image/png;base64,....
+ * @throws {Error} When called outside a browser or when encoding fails.
  * @throws {RangeError} When the quality is not a number from 0 to 1.
  */
 const toDataUrl = (

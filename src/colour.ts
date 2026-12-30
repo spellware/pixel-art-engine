@@ -82,10 +82,10 @@ const parseColourObject = (colour: ColourObject): Rgba => {
 
 /**
  * Parses a colour from a hexadecimal string or RGB(A) object.
- * Supports #rgb, #rgba, #rrggbb and #rrggbbaa, case-insensitively.
- * Null and undefined become a fully transparent pixel.
+ * Supports #rgb, #rgba, #rrggbb, and #rrggbbaa, case-insensitively.
+ * Null and undefined become a transparent pixel.
  * @param value - The colour to parse.
- * @returns The colour with red, green, blue and alpha channels.
+ * @returns The colour with red, green, blue, and alpha channels.
  * @throws {Error} When a string is not a supported hexadecimal colour.
  * @throws {RangeError} When an object channel is not a finite number.
  */
@@ -125,8 +125,9 @@ const formatChannel = (channel: number): string => {
 /**
  * Formats a colour as lowercase CSS hexadecimal notation.
  * @param colour - The colour to format.
- * @param options - Formatting options.
- * @param options.includeAlpha - Append the alpha channel as two extra digits.
+ * @param options - Options for formatting the colour.
+ * @param options.includeAlpha - Whether to append the alpha channel as two
+ * extra digits.
  * @returns A string such as #ff8fa6 or #ff8fa6cc.
  */
 const toHex = (
@@ -145,12 +146,12 @@ const toHex = (
 };
 
 /**
- * Blends two colours together, including their alpha channels.
+ * Blends two colours, including their alpha channels.
  * @param from - The colour at amount 0.
  * @param to - The colour at amount 1.
- * @param amount - How far to move from the first colour to the second.
+ * @param amount - How far to move from the first colour to the second colour.
  * @returns The blended colour.
- * @throws {RangeError} When amount is not a finite number.
+ * @throws {RangeError} When the amount is not a finite number.
  */
 const mixColours = (
   from: ColourInput,

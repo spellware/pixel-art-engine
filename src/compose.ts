@@ -69,7 +69,7 @@ const copyPixel = (copy: PixelCopy): void => {
  * @param top - The sprite to lay on top.
  * @param offset - Where the top-left corner of the top sprite lands.
  * @returns A new sprite with the two combined.
- * @throws {RangeError} When the offset is not made of whole numbers.
+ * @throws {RangeError} When either offset value is not a whole number.
  */
 const pasteSprite = (
   base: Sprite,
@@ -113,7 +113,7 @@ const pasteSprite = (
  * Flips a sprite left to right or top to bottom.
  * @param sprite - The sprite to flip.
  * @param direction - Which way to flip. Defaults to horizontal.
- * @returns A new, flipped sprite.
+ * @returns A new flipped sprite.
  * @throws {Error} When the direction is not horizontal or vertical.
  */
 const flipSprite = (
@@ -144,10 +144,11 @@ const flipSprite = (
 };
 
 /**
- * Enlarges a sprite by a whole number, keeping every pixel crisp.
+ * Enlarges a sprite by a whole number without blurring it.
  * @param sprite - The sprite to enlarge.
- * @param scale - How many pixels each sprite pixel covers along one side.
- * @returns A new, larger sprite.
+ * @param scale - The number of pixels each sprite pixel covers along one
+ * side.
+ * @returns A new sprite that is larger.
  * @throws {RangeError} When scale is not a positive whole number.
  */
 const scaleSprite = (sprite: Sprite, scale = 1): Sprite => {
@@ -224,9 +225,9 @@ const writePixelColour = (
 };
 
 /**
- * Surrounds every filled shape with a one pixel outline.
+ * Surrounds every filled shape with a one-pixel outline.
  * Only transparent pixels next to a filled pixel receive the outline colour.
- * @param sprite - The sprite whose shape should be surrounded.
+ * @param sprite - The sprite whose shape should be outlined.
  * @param colour - The colour to draw around the shape.
  * @param options - Settings for which neighbours count.
  * @returns A new sprite with the outline added.

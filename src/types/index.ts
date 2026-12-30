@@ -6,7 +6,7 @@
  */
 
 /**
- * A colour with red, green and blue channels from 0 to 255.
+ * A colour with red, green, and blue channels from 0 to 255.
  */
 interface Rgb {
   blue:  number;
@@ -15,7 +15,7 @@ interface Rgb {
 }
 
 /**
- * A colour with red, green, blue and alpha channels from 0 to 255.
+ * A colour with red, green, blue, and alpha channels from 0 to 255.
  */
 interface Rgba extends Rgb {
   alpha: number;
@@ -33,7 +33,7 @@ interface ColourObject {
 
 /**
  * Any colour the engine understands: a hexadecimal string, an RGB or RGBA
- * object, or null/undefined for a transparent pixel.
+ * object, or null or undefined for a transparent pixel.
  */
 type ColourInput = ColourObject | string | null | undefined;
 
@@ -52,7 +52,8 @@ interface Point {
 
 /**
  * A rectangular grid of RGBA pixels stored in row-major order.
- * Every sprite is four bytes per pixel: red, green, blue, then alpha.
+ * Every sprite uses four bytes per pixel: red, green, and blue channels,
+ * followed by alpha.
  */
 interface Sprite {
   height: number;
@@ -80,7 +81,7 @@ type FlipDirection = "horizontal" | "vertical";
 interface OutlineOptions {
 
   /**
-   * Include diagonally touching neighbours, not just the four sides.
+   * Include diagonally touching neighbours as well as the four sides.
    */
   diagonals?: boolean;
 }
@@ -91,7 +92,7 @@ interface OutlineOptions {
 interface RenderOptions {
 
   /**
-   * How many image pixels each sprite pixel covers. Defaults to 1.
+   * The number of image pixels each sprite pixel covers. Defaults to 1.
    */
   scale?: number;
 }
@@ -102,23 +103,24 @@ interface RenderOptions {
 interface PaletteGridOptions {
 
   /**
-   * Flat row-major list of palette indexes. A null or undefined entry is
-   * left transparent.
+   * A flat row-major list of palette indexes. A null or undefined entry
+   * becomes transparent.
    */
   cells: ReadonlyArray<number | null | undefined>;
 
   /**
-   * The grid height. Inferred from the cell count when omitted.
+   * The height of the grid in cells. Inferred from the cell count when
+   * omitted.
    */
   height?: number;
 
   /**
-   * The colours each cell index refers to.
+   * The colours that each cell index refers to.
    */
   palette: ReadonlyArray<ColourInput>;
 
   /**
-   * How many cells wide the grid is.
+   * The width of the grid in cells.
    */
   width: number;
 }
@@ -160,7 +162,7 @@ interface EncodedImage {
 }
 
 /**
- * Image formats a browser canvas can encode.
+ * Image formats that a browser canvas can encode.
  */
 type CanvasFormat = "jpeg" | "png" | "webp";
 
@@ -234,17 +236,17 @@ interface PreviewResult {
   filePath: string;
 
   /**
-   * The rendered image height in pixels.
+   * The height of the rendered image in pixels.
    */
   height: number;
 
   /**
-   * Whether a browser launch command was started.
+   * Whether a browser was opened.
    */
   opened: boolean;
 
   /**
-   * The rendered image width in pixels.
+   * The width of the rendered image in pixels.
    */
   width: number;
 }

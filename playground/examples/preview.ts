@@ -57,15 +57,16 @@ const previewFile = async(): Promise<HTMLElement> => {
       [ "Size", `${String(snapshot.width)} × ${String(snapshot.height)} px` ],
     ]),
     createNote(
-      "Run with open: false by the dev server so it does not launch a browser, "
-      + "then cleaned up after reading the file.",
+      "This example runs with open set to false so it does not launch "
+      + "a browser. The temporary file is removed after reading.",
     ),
   );
 };
 
 const previewExamples: ExampleGroup = {
-  description: "Node-only /preview helpers, run by the dev server.",
-  examples:    [
+  description: "Helpers from the /preview subpath for building and opening "
+    + "a preview page.",
+  examples: [
     {
       code: `import {
   toPreviewHtml,

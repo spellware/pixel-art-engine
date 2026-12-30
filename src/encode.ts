@@ -265,8 +265,8 @@ const encodeBmpImage = (image: RenderedImage): Uint8Array<ArrayBuffer> => {
  * Encodes a sprite as a PNG file.
  * Works in modern browsers and in Node.js 18 or later.
  * @param sprite - The sprite to encode.
- * @param options - Render options.
- * @param options.scale - How many image pixels each sprite pixel covers.
+ * @param options - Options for scaling the image.
+ * @param options.scale - The number of image pixels each sprite pixel covers.
  * @returns The PNG file bytes.
  */
 const toPng = async(
@@ -277,11 +277,11 @@ const toPng = async(
 };
 
 /**
- * Encodes a sprite as a 32 bit BMP file.
+ * Encodes a sprite as a 32-bit BMP file.
  * Works anywhere TypeScript runs, with no dependencies.
  * @param sprite - The sprite to encode.
- * @param options - Render options.
- * @param options.scale - How many image pixels each sprite pixel covers.
+ * @param options - Options for scaling the image.
+ * @param options.scale - The number of image pixels each sprite pixel covers.
  * @returns The BMP file bytes.
  */
 const toBmp = (
@@ -294,10 +294,10 @@ const toBmp = (
 /**
  * Encodes a sprite into an image file in the chosen format.
  * @param sprite - The sprite to encode.
- * @param options - Encoding options.
- * @param options.format - The file format, either "png" or "bmp".
- * @param options.scale - How many image pixels each sprite pixel covers.
- * @returns The file bytes with MIME type, extension and dimensions.
+ * @param options - Options for encoding the sprite.
+ * @param options.format - The output format, either "png" or "bmp".
+ * @param options.scale - The number of image pixels each sprite pixel covers.
+ * @returns The file bytes with the MIME type, extension, and dimensions.
  * @throws {Error} When the format is not supported.
  */
 const encodeImage = async(

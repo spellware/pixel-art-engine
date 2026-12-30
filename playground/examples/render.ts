@@ -57,10 +57,11 @@ const renderExamples: ExampleGroup = {
 
 const image = renderSprite(heart, { scale: 8 });
 // image.width, image.height and image.pixels`,
-      description: "Renders a sprite into flat RGBA pixels and dimensions.",
-      id:          "render-sprite",
-      name:        "renderSprite",
-      run:         render,
+      description: "Renders a sprite into flat RGBA pixels and returns its "
+        + "dimensions.",
+      id:   "render-sprite",
+      name: "renderSprite",
+      run:  render,
     },
     {
       code: `import {

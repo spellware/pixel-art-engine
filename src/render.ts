@@ -22,10 +22,10 @@ import type {
 } from "./types/index.js";
 
 /**
- * Enlarges a sprite into flat RGBA image data.
+ * Renders a sprite into flat RGBA image data.
  * @param sprite - The sprite to render.
- * @param options - Settings for how far the image should be scaled.
- * @param options.scale - How many image pixels each sprite pixel covers.
+ * @param options - Options for scaling the image.
+ * @param options.scale - The number of image pixels each sprite pixel covers.
  * @returns The image dimensions and RGBA pixel data.
  */
 const renderSprite = (
@@ -37,8 +37,8 @@ const renderSprite = (
 };
 
 /**
- * Composites an image over a background colour, keeping any transparency
- * that remains when the background itself is partly transparent.
+ * Places an image over a background colour, keeping any transparency
+ * that remains when the background is partly transparent.
  * @param image - The image to place on top.
  * @param background - The colour to place behind it.
  * @returns A new image with the background applied.

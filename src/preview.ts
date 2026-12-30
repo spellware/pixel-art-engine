@@ -96,7 +96,7 @@ figcaption { color: #fbf3e4; font-size: 14px; margin-top: 12px; }
  * @param sprite - The artwork to draw in the preview document.
  * @param options - Settings for the preview document.
  * @param options.background - A colour to place behind transparent pixels.
- * @param options.scale - How many image pixels each sprite pixel covers.
+ * @param options.scale - The number of image pixels each sprite pixel covers.
  * @param options.title - The title shown in the browser tab and caption.
  * @returns The complete HTML document as a string.
  */
@@ -111,16 +111,17 @@ const toPreviewHtml = async(
 /**
  * Writes a sprite preview to a temporary HTML file and opens it.
  * The temporary file is kept until `cleanup` is called, so the browser can
- * finish loading it and the caller can inspect it in CI or headless setups.
+ * finish loading it and the caller can inspect it in CI or headless
+ * environments.
  * @param sprite - The artwork to draw in the preview document.
  * @param options - Settings for the preview document and browser.
  * @param options.background - A colour to place behind transparent pixels.
- * @param options.open - Open the preview in the default browser. Defaults to
- * true. Set to false in CI or headless environments.
- * @param options.scale - How many image pixels each sprite pixel covers.
+ * @param options.open - Whether to open the preview in the default browser.
+ * Defaults to true. Set it to false in CI or headless environments.
+ * @param options.scale - The number of image pixels each sprite pixel covers.
  * @param options.title - The title shown in the browser tab and caption.
- * @returns The preview file path, rendered size and a cleanup function.
- * @throws {Error} When the browser could not be opened. The file path is
+ * @returns The preview file path, rendered size, and cleanup function.
+ * @throws {Error} When the browser cannot be opened. The file path is
  * included so the caller can still open it manually.
  */
 const previewSprite = async(

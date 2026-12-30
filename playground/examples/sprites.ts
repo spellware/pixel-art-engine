@@ -96,8 +96,9 @@ const rows = (): HTMLElement => {
 };
 
 const spriteExamples: ExampleGroup = {
-  description: "Start with text rows, colour grids, palette indexes or pixels.",
-  examples:    [
+  description: "Start with character rows, colour grids, palette indexes, "
+    + "or raw pixels.",
+  examples: [
     {
       code: `import { createSprite } from "@spellware/pixel-art-engine";
 
@@ -137,7 +138,7 @@ const sprite = spriteFromColourRows([
   ["#F2B6D3", null],
   ["#2B1B3D", "#D4A5C7"],
 ]);`,
-      description: "Builds a sprite from a grid of colours and transparency.",
+      description: "Builds a sprite from a grid of colours.",
       id:          "sprite-from-colour-rows",
       name:        "spriteFromColourRows",
       run:         colourRows,

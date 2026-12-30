@@ -58,7 +58,7 @@ const bmp = (): HTMLElement => {
   return createStack(
     createImageFrame(url, "toBmp output"),
     createMeta([
-      [ "Format", "32 bit BMP" ],
+      [ "Format", "32-bit BMP" ],
       [ "Bytes", String(bytes.length) ],
       [ "Header", String.fromCodePoint(...bytes.slice(0, 2)) ],
     ]),
@@ -93,8 +93,9 @@ const dataUrl = (): HTMLElement => {
 };
 
 const encodeExamples: ExampleGroup = {
-  description: "Encode sprites as bytes, blobs and data URLs for any target.",
-  examples:    [
+  description: "Encode sprites as bytes, blobs, and data URLs for the browser "
+    + "or the server.",
+  examples: [
     {
       code: `import { encodeImage } from "@spellware/pixel-art-engine";
 
@@ -113,7 +114,7 @@ const encoded = await encodeImage(heart, {
 
 const bytes = await toPng(heart, { scale: 8 });
 const blob = new Blob([bytes], { type: "image/png" });`,
-      description: "Encodes a PNG, in the browser or on the server.",
+      description: "Encodes a PNG in the browser or on the server.",
       id:          "to-png",
       name:        "toPng",
       run:         png,
@@ -122,8 +123,8 @@ const blob = new Blob([bytes], { type: "image/png" });`,
       code: `import { toBmp } from "@spellware/pixel-art-engine";
 
 const bytes = toBmp(heart, { scale: 8 });
-// A synchronous 32 bit BMP with no dependencies`,
-      description: "Encodes a 32 bit BMP synchronously.",
+// A synchronous 32-bit BMP with no dependencies`,
+      description: "Encodes a 32-bit BMP synchronously.",
       id:          "to-bmp",
       name:        "toBmp",
       run:         bmp,
@@ -136,7 +137,7 @@ const blob = await toBlob(heart, {
   quality: 0.9,
   scale: 8,
 });`,
-      description: "Encodes a PNG, JPEG or WebP Blob in the browser.",
+      description: "Encodes a PNG, JPEG, or WebP Blob in the browser.",
       id:          "to-blob",
       name:        "toBlob",
       run:         blob,
@@ -148,7 +149,7 @@ const dataUrl = toDataUrl(heart, {
   format: "png",
   scale: 8,
 });`,
-      description: "Encodes a PNG, JPEG or WebP data URL in the browser.",
+      description: "Encodes a PNG, JPEG, or WebP data URL in the browser.",
       id:          "to-data-url",
       name:        "toDataUrl",
       run:         dataUrl,
