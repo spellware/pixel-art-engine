@@ -33,8 +33,8 @@ const heart = spriteFromRows(
     "...a...",
   ],
   {
-    a: "#ff8fa6",
-    b: "#ffffff",
+    a: "#F2B6D3",
+    b: "#FFFFFF",
   },
 );
 
@@ -261,11 +261,17 @@ You need Node.js and [pnpm](https://pnpm.io/).
 
 | Command | What it does |
 | --- | --- |
+| `pnpm preview` | Starts the Vite playground at <http://localhost:8001/>. |
+| `pnpm run docs` | Builds the static docs site into `site/`. |
 | `pnpm test` | Runs every unit test with 100 per cent coverage thresholds. |
 | `pnpm test:e2e` | Runs the Playwright browser rendering tests in Chromium. |
-| `pnpm lint` | Lints `src`, `test` and `e2e` with no warnings allowed. |
-| `pnpm typecheck` | Type-checks the project without emitting files. |
+| `pnpm lint` | Lints `src`, `test`, `e2e`, `playground` and `docs` with no warnings allowed. |
+| `pnpm typecheck` | Type-checks the package, playground and docs without emitting files. |
 | `pnpm build` | Compiles the package into `prod/`. |
+
+The playground in `playground/` shows a live example of every exported method, with code on one side and the real output on the other. Node-only `/preview` helpers are also run through the Vite dev server. The docs build in `docs/` produces the same page as a static site in `site/`, ready to serve from `pixel-engine.spellware.dev`, with the shared SpellWare headers script loaded for metadata and analytics only.
+
+pnpm 12 reserves `pnpm docs` for its own package-docs command, so the script is run with `pnpm run docs`.
 
 Unit tests live in `test/` and use [Vitest](https://vitest.dev/). Browser tests live in `e2e/` and use [Playwright](https://playwright.dev/). Install Chromium once before running them, or point `CHROMIUM_PATH` at an existing browser:
 
